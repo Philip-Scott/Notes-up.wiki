@@ -1,4 +1,4 @@
-[@demonpig](https://github.com/demonpig) created a script to facilitate installation of Notes-Up on non-elementary machines. Simply run this following script and enjoy the magic  
+[@demonpig](https://github.com/demonpig) created a script to facilitate installation of Notes-Up on non-elementary machines. The script should work on any Ubuntu version greater than or equal to 16.04. If you run the script without any parameters, then it will simply just build Notes-up. If you run ```./build-notes-up.sh --run```, then the script will run the newly compiled Notes-up application.
 
 ```bash
 #!/bin/bash
@@ -6,15 +6,12 @@
 # build-notes-up.sh
 # Date: 2017-07-26
 
-# This script is used to build Notes-up on Ubuntu 17.04. It can probably be
-# used to build the application on other Ubuntu versions.
-
 # Global Variables
 NOTESUP_DIRNAME="Notes-up"
+CURRENT_DIRECTORY="$(dirname $0)"
 
 # Global Functions
 function runapp(){
-  CURRENT_DIRECTORY="$(dirname $0)"
   GSETTINGS_SCHEMA_DIR=${CURRENT_DIRECTORY}/${NOTESUP_DIRNAME}/build/usr/share/glib-2.0/schemas/ ${CURRENT_DIRECTORY}/${NOTESUP_DIRNAME}/build/usr/bin/notes-up
 }
 
@@ -39,4 +36,5 @@ cd build
 
 cmake -Dnoele=1 -DCMAKE_INSTALL_PREFIX=usr/ ..
 make
-make install```
+make install
+```
